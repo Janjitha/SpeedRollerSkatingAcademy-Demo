@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speed Skating 2026 - Admin Dashboard</title>
+<link rel="icon" type="image/png" href="logoo.png">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<!-- THREE + VANTA -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #000;
+  color: #fff;
+  line-height: 1.6;
+  padding: 0;
+  overflow-x: hidden;
+overflow-y: auto;
+
+  min-height: 100vh;
+}
+
+/* VANTA */
+#vanta-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+body > *:not(#vanta-bg) {
+  position: relative;
+  z-index: 10;
+}
+
+/* LOGIN FORM */
+.login-container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(25px);
+  border: 2px solid rgba(34, 211, 238, 0.3);
+  border-radius: 25px;
+  padding: 32px 24px;
+  max-width: 360px;       /* narrower */
+  width: 95%;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.85);
+  text-align: center;
+  margin: clamp(20px, 10vh, 40px) auto;
+  min-height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #22d3ee, #06b6d4, #0891b2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.login-subtitle {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin-bottom: 18px;
+  font-weight: 500;
+}
+
+/* smaller, compact inputs */
+.form-input {
+  width: 100%;
+  padding: 8px 12px;          /* reduced */
+  border: 2px solid rgba(34, 211, 238, 0.3);
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.85);
+  color: #fff;
+  font-size: 13px;            /* reduced */
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  margin-bottom: 8px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-input::placeholder {
+  color: #94a3b8;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2);
+  background: rgba(15, 23, 42, 0.95);
+  transform: translateY(-1px);
+}
+
+.login-btn {
+  width: 100%;
+  padding: 10px 14px;        /* reduced */
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #22d3ee, #06b6d4);
+  color: #000;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 12px 30px rgba(34, 211, 238, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-top: 8px;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(34, 211, 238, 0.55);
+}
+
+.login-btn:active {
+  transform: translateY(-1px);
+}
+
+.admin-hint {
+  margin-top: 14px;
+  padding: 10px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  border-radius: 12px;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.admin-hint i {
+  color: #22d3ee;
+  margin-right: 6px;
+}
+
+.error-msg, .success-msg {
+  padding: 8px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  display: none;
+}
+
+.error-msg {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+.success-msg {
+  background: rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #86efac;
+}
+
+/* DASHBOARD */
+.dashboard {
+  display: none;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(20px, 5vw, 40px);
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+.dashboard-header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 30px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid rgba(34, 211, 238, 0.3);
+}
+
+@media (min-width: 768px) {
+  .dashboard-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* TOP STATS (Total / Male / Female) */
+.top-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.top-stat-card {
+  background: rgba(15, 23, 42, 0.95);
+  border-radius: 18px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.top-stat-label {
+  font-size: 13px;
+  color: #cbd5f5;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-stat-value {
+  font-size: 26px;
+  font-weight: 900;
+}
+
+.top-stat-value.total {
+  background: linear-gradient(135deg, #22d3ee, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.top-stat-value.male {
+  color: #38bdf8;
+}
+
+.top-stat-value.female {
+  color: #fb7185;
+}
+
+/* Filters row */
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.filter-select {
+  flex: 1 1 180px;
+  min-width: 180px;
+}
+
+/* keep logout button compact on right */
+.filters-row .logout-btn {
+  flex: 0 0 auto;
+}
+
+.filters-row .form-input {
+  margin-bottom: 0;
+  height: 40px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* Single line even on large width */
+@media (max-width: 640px) {
+  .filters-row .logout-btn {
+    width: 100%;
+    text-align: center;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-input {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .top-stat-card {
+    padding: 12px;
+  }
+
+  .dashboard {
+    padding: 12px;
+  }
+}
+
+/* Logout button */
+.logout-btn {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 13px;
+}
+
+.logout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4);
+}
+
+/* Table */
+.registrations-table {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(34, 211, 238, 0.2);
+}
+
+.table-header {
+  background: rgba(15, 23, 42, 0.98);
+  padding: 14px 22px;
+  font-weight: 700;
+  font-size: 15px;
+  border-bottom: 2px solid rgba(34, 211, 238, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-header span.live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.table-header span.live-dot i {
+  color: #22c55e;
+}
+
+.reg-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.reg-table th,
+.reg-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  font-size: 13px;
+}
+
+.reg-table th {
+  background: rgba(15, 23, 42, 0.98);
+  font-weight: 600;
+  color: #67e8f9;
+}
+
+.reg-table tr:nth-child(even) {
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.reg-table tr:nth-child(odd) {
+  background: rgba(15, 23, 42, 0.82);
+}
+
+.reg-table tr:hover {
+  background: rgba(34, 211, 238, 0.12);
+}
+
+.timestamp {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Category pill */
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 6px;
+  background: rgba(56, 189, 248, 0.1);
+  color: #22d3ee;
+  border: 1px solid rgba(34, 211, 238, 0.7);
+}
+
+/* Mobile table
+@media (max-width: 768px) {
+  .reg-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  
+  .reg-table thead {
+    display: none;
+  }
+  
+  .reg-table tr {
+    display: block;
+    margin-bottom: 12px;
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.96);
+    border-radius: 12px;
+    border: 1px solid rgba(34, 211, 238, 0.25);
+  }
+  
+  .reg-table td {
+    display: block;
+    text-align: right;
+    padding: 6px 10px;
+    border: none;
+    position: relative;
+    padding-left: 52%;
+  }
+  
+  .reg-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 10px;
+    width: 45%;
+    font-weight: 600;
+    color: #67e8f9;
+    white-space: nowrap;
+  }
+} */
+
+@media (max-width: 480px) {
+  .login-container {
+    margin: 10px;
+    padding: 24px 18px;
+    max-width: 320px;
+  }
+  
+  .dashboard {
+    padding: 14px;
+  }
+}
+/* Force DOB column to stay in one line */
+.reg-table td[data-label="DOB"],
+.reg-table th:nth-child(5),
+.reg-table td:nth-child(5) {
+  white-space: nowrap;
+}
+.reg-table td[data-label="DOB"] {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3px;
+}
+.reg-table th:nth-child(1),
+.reg-table td:nth-child(1) { width: 60px; }
+
+.reg-table th:nth-child(2),
+.reg-table td:nth-child(2) { width: 180px; }
+
+.reg-table th:nth-child(3),
+.reg-table td:nth-child(3) { width: 160px; }
+
+.reg-table th:nth-child(4),
+.reg-table td:nth-child(4) { width: 120px; }
+
+.reg-table th:nth-child(5),
+.reg-table td:nth-child(5) { width: 130px; } /* DOB */
+
+.reg-table th:nth-child(6),
+.reg-table td:nth-child(6) { width: 160px; }
+
+.reg-table th:nth-child(7),
+.reg-table td:nth-child(7) { width: 170px; }
+
+.reg-table th:nth-child(8),
+.reg-table td:nth-child(8) { width: 200px; }
+
+.reg-table th:nth-child(9),
+.reg-table td:nth-child(9) { width: 160px; }
+
+.reg-table th:nth-child(10),
+.reg-table td:nth-child(10) { width: 200px; }
+/* =============================== */
+/* MOBILE SCROLL INSIDE THE BOX */
+/* =============================== */
+
+.table-scroll-y {
+  max-height: 65vh;              /* box height */
+  overflow-y: auto;              /* vertical scroll */
+  overflow-x: auto;              /* horizontal scroll if needed */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Scroll container – default */
+.table-scroll-y {
+  width: 100%;
+  max-height: 65vh;
+  overflow-y: auto;
+  overflow-x: auto;
+  transition: max-height 0.3s ease;
+}
+
+/* Auto-fit mode (no scroll) */
+.table-scroll-y.auto-fit {
+  max-height: none;
+  overflow-y: visible;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- VANTA BACKGROUND -->
+<div id="vanta-bg"></div>
+
+<!-- LOGIN FORM -->
+<div id="loginSection" class="login-container">
+  <h1 class="login-title">
+    <i class="fas fa-shield-alt"></i> Admin Panel
+  </h1>
+  <p class="login-subtitle">Speed Skating Championship 2026</p>
+  
+  <div id="errorMsg" class="error-msg">
+    <i class="fas fa-exclamation-triangle"></i> Invalid username or password!
+  </div>
+  
+  <div id="successMsg" class="success-msg">
+    <i class="fas fa-check-circle"></i> Login successful! Loading dashboard...
+  </div>
+  
+  <form id="adminLoginForm">
+    <input 
+      type="text" 
+      id="username" 
+      class="form-input" 
+      placeholder="👤 Username"
+      autocomplete="username"
+      required
+    >
+    
+    <input 
+      type="password" 
+      id="password" 
+      class="form-input" 
+      placeholder="🔒 Password"
+      autocomplete="current-password"
+      required
+    >
+    
+    <button type="submit" class="login-btn">
+      <i class="fas fa-sign-in-alt"></i> LOGIN
+    </button>
+  </form>
+  
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="dashboardSection" class="dashboard">
+  <div class="dashboard-header">
+    <h1 class="login-title">
+      <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+    </h1>
+  </div>
+
+  <!-- TOP TOTAL / MALE / FEMALE -->
+  <div class="top-stats-grid">
+    <div class="top-stat-card">
+      <div class="top-stat-label">
+        <i class="fas fa-users"></i> Total Registered Athletes
+      </div>
+      <div class="top-stat-value total" id="topTotal">0</div>
+    </div>
+    <div class="top-stat-card">
+      <div class="top-stat-label">
+        <i class="fas fa-male"></i> Total Male Athletes
+      </div>
+      <div class="top-stat-value male" id="topMale">0</div>
+    </div>
+    <div class="top-stat-card">
+      <div class="top-stat-label">
+        <i class="fas fa-female"></i> Total Female Athletes
+      </div>
+      <div class="top-stat-value female" id="topFemale">0</div>
+    </div>
+  </div>
+
+  <!-- FILTERS ROW (single line desktop) -->
+  <div class="filters-row">
+    <select id="categoryFilter" class="form-input filter-select">
+      <option value="ALL">All Categories</option>
+      <option value="U4">U4</option>
+      <option value="U6">U6</option>
+      <option value="U8">U8</option>
+      <option value="U10">U10</option>
+      <option value="U12">U12</option>
+      <option value="U14">U14</option>
+      <option value="U16">U16</option>
+      <option value="Above 16">Above 16</option>
+    </select>
+
+    <select id="genderFilter" class="form-input filter-select">
+      <option value="ALL">All Genders</option>
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select>
+
+    <select id="wheelFilter" class="form-input filter-select">
+      <option value="ALL">All Wheels</option>
+      <option value="Adjustable">Adjustable</option>
+      <option value="Professional Inline">Professional Inline</option>
+      <option value="Quad">Quad</option>
+      <option value="Fancy Inline">Fancy Inline</option>
+    </select>
+
+    <select id="academyFilter" class="form-input filter-select">
+      <option value="ALL">All Academies</option>
+    </select>
+    
+    <select id="coachFilter" class="form-input filter-select">
+      <option value="ALL">All Coaches</option>
+    </select>
+
+
+    <button id="logoutBtn" class="logout-btn">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </button>
+  </div>
+  
+  <!-- REGISTRATIONS TABLE -->
+  <div class="registrations-table">
+    <div class="table-header">
+      <i class="fas fa-users"></i>
+      <span>All Registrations (Latest First)</span>
+      <span class="live-dot" id="liveIndicator"><i class="fas fa-circle"></i> Connecting...</span>
+    </div>
+    <div class="table-scroll-y">
+    <table class="reg-table">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Name</th>
+          <th>Age / Category</th>
+          <th>Gender</th>
+          <th>DOB</th>
+          <th>Contact</th>
+          <th>Wheel Type</th>
+          <th>Academy</th>
+          <th>Coach</th>
+          <th>Registered</th>
+        </tr>
+      </thead>
+      <tbody id="registrationsTableBody">
+        <tr>
+          <td colspan="10" style="text-align: center; padding: 40px; color: #94a3b8;">
+            <i class="fas fa-spinner fa-spin"></i> Loading registrations...
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE + REALTIME SCRIPT -->
+<script>
+function loadRegistrations() {
+
+  const demoData = [
+    {
+      name: "Arjun Kumar",
+      age: 12,
+      gender: "Male",
+      dob: "2013-06-12",
+      contact: "9876543210",
+      wheelType: "Professional Inline",
+      academy: "Speed Roller Academy",
+      coach: "Coach Ravi",
+      createdAt: new Date()
+    },
+    {
+      name: "Divya S",
+      age: 10,
+      gender: "Female",
+      dob: "2015-03-20",
+      contact: "9123456780",
+      wheelType: "Quad",
+      academy: "Victory Skaters",
+      coach: "Coach Meena",
+      createdAt: new Date()
+    }
+  ];
+
+  const tableBody = document.getElementById("registrationsTableBody");
+
+  let rows = "";
+  demoData.forEach((d, i) => {
+    rows += `
+      <tr>
+        <td>${i+1}</td>
+        <td><b>${d.name}</b></td>
+        <td>${d.age}</td>
+        <td>${d.gender}</td>
+        <td>${d.dob}</td>
+        <td>${d.contact}</td>
+        <td>${d.wheelType}</td>
+        <td>${d.academy}</td>
+        <td>${d.coach}</td>
+        <td>${d.createdAt.toLocaleString()}</td>
+      </tr>
+    `;
+  });
+
+  tableBody.innerHTML = rows;
+}
+
+window.loadRegistrations = loadRegistrations;
+</script>
+
+
+<!-- LOGIN / DASHBOARD LOGIC -->
+<script>
+VANTA.NET({
+  el: "#vanta-bg",
+  color: 0x22d3ee,
+  backgroundColor: 0x000000,
+  points: 12,
+  spacing: 25,
+  maxDistance: 0.12
+});
+
+const ADMIN_CREDENTIALS = {
+  username: "srsavt",
+  password: "2026"
+};
+
+const loginSection = document.getElementById("loginSection");
+const dashboardSection = document.getElementById("dashboardSection");
+const adminLoginForm = document.getElementById("adminLoginForm");
+const errorMsg = document.getElementById("errorMsg");
+const successMsg = document.getElementById("successMsg");
+const logoutBtn = document.getElementById("logoutBtn");
+
+if (localStorage.getItem("adminLoggedIn") === "true") {
+  showDashboard();
+}
+
+adminLoginForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const username = document.getElementById("username").value.trim().toLowerCase();
+  const password = document.getElementById("password").value;
+
+  errorMsg.style.display = "none";
+  successMsg.style.display = "none";
+
+  if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+    successMsg.style.display = "block";
+    localStorage.setItem("adminLoggedIn", "true");
+    localStorage.setItem("adminUsername", username);
+    setTimeout(showDashboard, 1200);
+  } else {
+    errorMsg.style.display = "block";
+    document.getElementById("username").focus();
+  }
+});
+
+logoutBtn.addEventListener("click", () => {
+  localStorage.removeItem("adminLoggedIn");
+  localStorage.removeItem("adminUsername");
+  location.reload();
+});
+
+function showDashboard() {
+  loginSection.style.display = "none";
+  dashboardSection.style.display = "block";
+  document.body.style.paddingTop = "0";
+
+  setTimeout(() => {
+    if (window.loadRegistrations) {
+      window.loadRegistrations();
+    }
+  }, 150);
+}
+
+document.getElementById("username").focus();
+</script>
+
+</body>
+</html>

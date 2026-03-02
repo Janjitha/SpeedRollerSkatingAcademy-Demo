@@ -1,0 +1,1049 @@
+<!DOCTYPE html>  
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State Level Speed Skating Championship 2026</title>
+<link rel="icon" type="image/png" href="logoo.png">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<!-- THREE + VANTA -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+<!-- FIREBASE SDK -->
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #000;
+  color: #fff;
+  line-height: 1.6;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* FIXED HEADER */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(25px);
+  border-bottom: 2px solid rgba(34, 211, 238, 0.3);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+  padding: 0 20px;
+}
+
+nav > div {
+  max-width: 1400px;
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* WHATSAPP BUTTON */
+.whatsapp-float {
+  position: fixed !important;
+  bottom: 90px !important;
+  right: 25px !important;
+  width: 65px !important;
+  height: 65px !important;
+  background: linear-gradient(135deg, #25D366, #128C7E) !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4) !important;
+  z-index: 9999 !important;
+  transition: all 0.3s ease !important;
+  text-decoration: none !important;
+  animation: pulse 2s infinite !important;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1) !important;
+  box-shadow: 0 12px 35px rgba(37, 211, 102, 0.6) !important;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* MAIN CONTENT */
+#page-content {
+  margin-top: 20px;
+  margin-bottom: 120px;
+  padding: 0 16px;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
+
+section {
+  scroll-margin-top: 90px;
+  margin-bottom: 60px;
+  padding: 40px 0;
+}
+
+/* REGISTRATION FORM */
+#register {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.form-card {
+  background: #ffffff;
+  color: #000;
+  border-radius: 25px;
+  border: 3px solid #22d3ee !important;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.85);
+  padding: 60px 40px;
+  max-width: 1000px;
+  width: 95%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Nav links */
+nav a {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+nav a:hover, nav a.active {
+  color: #22d3ee !important;
+  background: rgba(34, 211, 238, 0.1);
+}
+
+/* VANTA */
+#vanta-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+body > *:not(#vanta-bg):not(#pdfTemplate) {
+  position: relative;
+  z-index: 10;
+}
+
+/* Hero */
+.hero-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 25px;
+}
+.hero-title::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, #22d3ee, #06b6d4);
+  margin-top: 15px;
+  border-radius: 2px;
+}
+
+/* POSTER */
+.poster-container {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.poster-image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 25px;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7);
+}
+
+/* FORM INPUTS – DESKTOP BASE */
+.form-card input,
+.form-card select {
+  font-weight: 500;
+  font-size: 16px;
+  padding: 14px 18px;
+  border: 3px solid #e2e8f0;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  height: 56px;
+  letter-spacing: 0.3px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-card input:focus,
+.form-card select:focus {
+  outline: none;
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Display fields */
+#ageDisplay,
+#categoryPill {
+  font-size: 20px;
+  padding: 10px 16px;
+  height: 56px;
+}
+
+/* Buttons */
+button, a[href="#register"] button {
+  padding: 16px 28px;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 26px;
+  transition: all 0.3s ease;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+  min-height: 56px;
+  min-width: 200px;
+}
+
+/* Cards */
+.bg-white\/10 {
+  padding: 35px;
+  border-radius: 25px;
+  backdrop-filter: blur(20px);
+}
+
+/* FOOTER */
+.site-footer-custom {
+  background: #050816;
+  color: #e5e7eb;
+  padding: 60px 40px 20px;
+  position: relative;
+  margin-top: 40px;
+}
+
+.footer-overlay {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1.3fr 1.5fr;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.footer-logo {
+  max-width: 220px;
+  height: auto;
+}
+
+.footer-heading {
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 18px;
+  color: #f9fafb;
+}
+
+.footer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+
+.footer-item a {
+  color: #e5e7eb;
+  text-decoration: none;
+}
+
+.footer-item a:hover {
+  color: #22d3ee;
+}
+
+.footer-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(15,23,42,0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #22d3ee;
+  font-size: 0.85rem;
+}
+
+.footer-links-wrap {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.footer-links a {
+  color: #e5e7eb;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #22d3ee;
+}
+
+.footer-ig {
+  min-width: 220px;
+}
+
+.footer-ig-card {
+  display: block;
+  background: rgba(15,23,42,0.95);
+  border-radius: 18px;
+  padding: 14px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid rgba(148,163,184,0.4);
+}
+
+.footer-ig-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-ig-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #fdf497, #fd5949, #d6249f, #285AEB);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f9fafb;
+}
+
+.footer-ig-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.footer-ig-sub {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.footer-ig-btn {
+  margin-left: auto;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #0095f6;
+  color: #f9fafb;
+  cursor: pointer;
+}
+
+.footer-ig-preview {
+  margin-top: 10px;
+  border-radius: 12px;
+  background: #020617;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(148,163,184,0.3);
+  margin-top: 30px;
+  padding-top: 14px;
+  font-size: 0.8rem;
+  color: #9ca3af;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  text-align: center;
+}
+
+.footer-divider {
+  opacity: 0.6;
+}
+
+/* ========= MOBILE: max 768px ========= */
+@media (max-width: 768px) {
+  nav { 
+    height: 65px; 
+    padding: 0 15px; 
+  }
+
+  #page-content { 
+    margin-top: 72px; 
+    margin-bottom: 90px;
+    padding: 0 10px; 
+  }
+
+  section { 
+    scroll-margin-top: 76px; 
+    margin-bottom: 32px;
+    padding: 26px 0; 
+  }
+  
+  .hero-title { 
+    font-size: 2.1rem !important; 
+    text-align: center !important;
+  }
+  
+  nav .space-x-4 { 
+    display: none !important; 
+  }
+  
+  .grid.md\:grid-cols-2,
+  .grid.md\:grid-cols-3 { 
+    grid-template-columns: 1fr !important; 
+  }
+
+  .poster-container {
+    height: 360px !important;
+    width: 100% !important;
+  }
+  
+  .form-card { 
+    padding: 24px 14px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+  }
+  
+  .form-card input,
+  .form-card select { 
+    padding: 10px 14px !important; 
+    font-size: 15px !important; 
+    height: 48px !important;
+    margin-bottom: 10px !important;
+  }
+
+  #ageDisplay,
+  #categoryPill {
+    font-size: 18px !important;
+    height: 48px !important;
+    padding: 10px 14px !important;
+  }
+
+  .dob-inside {
+    position: relative;
+    color: transparent;
+  }
+
+  .dob-inside::before {
+    content: attr(data-placeholder);
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6b7280;
+    font-size: 15px;
+    pointer-events: none;
+  }
+
+  .dob-inside:focus,
+  .dob-inside:valid {
+    color: #000;
+  }
+
+  .dob-inside:focus::before,
+  .dob-inside:valid::before {
+    display: none;
+  }
+
+  #regForm button[type="submit"] {
+    width: 100% !important;
+    margin-top: 8px !important;
+    height: 52px !important;
+    padding: 12px 16px !important;
+    font-size: 18px !important;
+  }
+  
+  iframe { 
+    height: 320px; 
+    border-radius: 20px; 
+  }
+  
+  .whatsapp-float { 
+    bottom: 80px !important;
+    right: 18px !important;
+    width: 56px !important;
+    height: 56px !important;
+  }
+
+  .site-footer-custom {
+    padding: 36px 18px 18px;
+  }
+  
+  .footer-inner {
+    grid-template-columns: 1fr !important;
+    gap: 24px;
+  }
+  
+  .footer-links-wrap {
+    flex-direction: column !important;
+    gap: 18px !important;
+  }
+}
+
+/* ========= VERY SMALL MOBILES: max 360px ========= */
+@media (max-width: 360px) {
+  .form-card {
+    padding: 20px 10px !important;
+  }
+  .form-card input,
+  .form-card select {
+    font-size: 14px !important;
+    height: 46px !important;
+  }
+  #ageDisplay,
+  #categoryPill {
+    font-size: 16px !important;
+  }
+}
+
+/* TABLET */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .form-card {
+    padding: 50px 35px;
+    width: 92%;
+  }
+  
+  .poster-container {
+    height: 450px;
+  }
+  
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+}
+
+/* SUCCESS SCREEN */
+#successSection {
+  display: none;
+  max-width: 600px;
+  margin: 80px auto 60px;
+  padding: 32px 20px;
+  text-align: center;
+}
+.success-card {
+  background: rgba(15,23,42,0.96);
+  border-radius: 24px;
+  padding: 28px 22px;
+  border: 2px solid rgba(34,211,238,0.5);
+  box-shadow: 0 25px 80px rgba(0,0,0,0.7);
+}
+.success-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+.success-sub {
+  font-size: 0.95rem;
+  color: #cbd5f5;
+  margin-bottom: 20px;
+}
+.success-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 10px;
+}
+.success-btn.primary {
+  background: linear-gradient(135deg,#22c55e,#16a34a);
+  color:#f9fafb;
+}
+.success-btn.secondary {
+  background: linear-gradient(135deg,#22c55e,#15803d);
+  color:#f9fafb;
+}
+</style>
+</head>
+
+<body>
+
+<!-- VANTA BACKGROUND -->
+<div id="vanta-bg"></div>
+
+<!-- FIXED HEADER -->
+<nav id="navbar">
+  <div>
+    <div class="font-extrabold tracking-widest text-cyan-400 text-xl">SPEED ROLLER SKATING ACADEMY</div>
+    <div class="space-x-4 text-sm font-semibold uppercase hidden md:flex">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#register" class="nav-link">Register</a>
+      <a href="#location" class="nav-link">Location</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919965825010?text=Hi!%20I%20have%20a%20query%20about%20Speed%20Skating%20Championship%202026" 
+   class="whatsapp-float" target="_blank" rel="noopener">
+  <i class="fab fa-whatsapp text-white text-xl"></i>
+</a>
+
+<!-- MAIN CONTENT -->
+<div id="page-content">
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="grid md:grid-cols-2 gap-8 items-center max-w-6xl mx-auto">
+      <div class="space-y-6 text-center md:text-left">
+        <h1 class="hero-title font-black uppercase">
+          State Level<br><span class="text-cyan-400">Speed Skating</span><br>Championship 2026
+        </h1>
+        <p class="text-lg text-gray-300 font-medium leading-relaxed">
+          Conducted & Organised by<br>
+          <span class="text-xl font-bold text-white">Speed Roller Skating Academy – Vellakovil</span>
+        </p>
+        
+        <div class="space-y-3 text-base font-semibold bg-white/5 p-6 rounded-xl mx-auto md:mx-0 max-w-md">
+          <p>📅 01 March 2026</p>
+          <p>📍 Vellakovil, Tiruppur</p>
+          <p>💰 Entry Fee: ₹1000</p>
+        </div>
+
+        <div class="pt-4">
+          <a href="#register">
+            <button class="bg-gradient-to-r from-cyan-400 to-blue-500 text-black text-xl px-12 py-5 rounded-3xl font-black shadow-2xl hover:shadow-3xl transform hover:-translate-y-2 transition-all duration-300 w-full md:w-auto">
+              REGISTER NOW
+            </button>
+          </a>
+        </div>
+      </div>
+      
+      <div class="poster-container">
+        <img src="poster.png" loading="lazy" class="poster-image" alt="Event Poster">
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+  <section>
+    <div class="max-w-6xl mx-auto text-center space-y-10">
+      <div>
+        <h2 class="text-4xl md:text-5xl font-black uppercase mb-6 bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
+          Awards & Certification
+        </h2>
+        <p class="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
+          Every participant will be recognized for their outstanding performance and dedication.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white/10 hover:bg-white/20 p-10 rounded-2xl backdrop-blur-xl hover:scale-105 transition-all duration-500 cursor-pointer">
+          <i class="fa-solid fa-certificate text-cyan-400 text-5xl mb-6"></i>
+          <h3 class="text-2xl font-black mb-4">Participation Certificate</h3>
+          <p class="text-base text-gray-200 leading-relaxed">Every registered participant receives a beautiful certificate.</p>
+        </div>
+
+        <div class="bg-white/10 hover:bg-white/20 p-10 rounded-2xl backdrop-blur-xl hover:scale-105 transition-all duration-500 cursor-pointer">
+          <i class="fa-solid fa-medal text-yellow-400 text-5xl mb-6"></i>
+          <h3 class="text-2xl font-black mb-4">Gold Medal</h3>
+          <p class="text-base text-gray-200 leading-relaxed">Awarded to 1st place winners in each category.</p>
+        </div>
+
+        <div class="bg-white/10 hover:bg-white/20 p-10 rounded-2xl backdrop-blur-xl hover:scale-105 transition-all duration-500 cursor-pointer">
+          <i class="fa-solid fa-award text-gray-300 text-5xl mb-6"></i>
+          <h3 class="text-2xl font-black mb-4">Silver & Bronze</h3>
+          <p class="text-base text-gray-200 leading-relaxed">2nd & 3rd place winners receive prestigious medals.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTER -->
+  <section id="register">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-4xl md:text-5xl font-black uppercase mb-12 bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
+        Athlete Registration
+      </h2>
+      
+      <form id="regForm" class="form-card space-y-6">
+        <input id="name" required placeholder="👤 Full Name *" class="w-full">
+        
+        <div class="grid md:grid-cols-2 gap-6">
+          <select id="gender" required class="w-full">
+            <option value="">👤 Gender *</option>
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+          <select id="wheelType" required class="w-full">
+            <option value="">🎿 Wheel Type *</option>
+            <option>Adjustable</option>
+            <option>Professional Inline</option>
+            <option>Quad</option>
+            <option>Fancy Inline</option>
+          </select>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <input
+            type="date"
+            id="dob"
+            required
+            data-placeholder="📅 Date of Birth *"
+            class="dob-inside w-full"
+          />
+
+          <input id="ageDisplay" required placeholder=" Age " readonly class="w-full bg-gradient-to-r from-blue-100 to-indigo-100 text-center font-bold text-2xl text-blue-800 border-3 border-blue-200">
+          <input id="categoryPill" required placeholder="Category " readonly class="w-full bg-gradient-to-r from-cyan-100 to-emerald-100 text-center font-bold text-2xl text-cyan-800 border-3 border-cyan-200">
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <input id="academy" required placeholder="🏫 Academy / School *" class="w-full">
+          <input id="coach" required placeholder="👨‍🏫 Coach Name *" class="w-full">
+        </div>
+
+        <input id="contact" required pattern="[0-9]{10}" placeholder="📱 Mobile Number (10 digits) *" class="w-full">
+        
+        <button type="submit" class="w-full bg-gradient-to-r from-gray-900 to-black text-white text-2xl py-5 rounded-3xl font-black shadow-3xl hover:shadow-4xl transform hover:-translate-y-2 transition-all duration-500">
+          🚀 SUBMIT REGISTRATION
+        </button>
+
+        <input type="hidden" id="calculatedAge" value="">
+        <input type="hidden" id="calculatedCategory" value="">
+      </form>
+    </div>
+  </section>
+
+  <!-- SUCCESS PAGE -->
+  <section id="successSection">
+    <div class="success-card">
+      <div style="font-size:40px;margin-bottom:10px;">✅</div>
+      <div class="success-title">Registration Successful</div>
+      <div class="success-sub">
+        Thank you for registering for the State Level Speed Skating Championship 2026.<br>
+        To verify or edit your entry you can contact us on WhatsApp.
+      </div>
+      <button id="btnRegisterAnother" class="success-btn primary">
+        ➕ Register Another Athlete
+      </button>
+      <button id="btnWhatsAppQuery" class="success-btn secondary">
+        💬 Queries? Contact via WhatsApp
+      </button>
+    </div>
+  </section>
+
+ <!-- LOCATION -->
+<section id="location">
+  <div class="max-w-6xl mx-auto text-center space-y-10">
+    <h2 class="text-4xl md:text-5xl font-black uppercase mb-12 bg-gradient-to-r from-emerald-400 via-green-400 to-teal-400 bg-clip-text text-transparent">
+      Event Location
+    </h2>
+    <div class="rounded-2xl overflow-hidden shadow-2xl max-w-4xl mx-auto">
+      <iframe
+        src="https://www.google.com/maps?q=XPC4%2BPX%20Valliarachal%20Tamil%20Nadu&output=embed"
+        width="100%" height="450"
+        style="border:0; border-radius:20px;"
+        loading="lazy" allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="max-w-4xl mx-auto text-center space-y-10">
+      <h2 class="text-4xl md:text-5xl font-black uppercase mb-8 bg-gradient-to-r from-purple-400 via-pink-400 to-rose-400 bg-clip-text text-transparent">
+        Get In Touch
+      </h2>
+      <p class="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed mb-12">
+        Need help with registration? Use the WhatsApp button or call us directly.
+      </p>
+      <div class="bg-white/5 backdrop-blur-xl rounded-2xl p-12 max-w-xl mx-auto space-y-6">
+        <div class="flex items-center justify-center gap-3">
+          <i class="fas fa-phone text-3xl text-cyan-400"></i>
+          <div class="text-left">
+            <div class="text-sm text-gray-300">Call us</div>
+            <a href="tel:9965825010" class="block text-lg font-semibold text-white">9965825010</a>
+            <a href="tel:9444534076" class="block text-lg font-semibold text-white">9444534076</a>
+          </div>
+        </div>
+        <div class="flex items-center justify-center gap-3">
+          <i class="fab fa-whatsapp text-3xl text-green-400"></i>
+          <div class="text-left">
+            <div class="text-sm text-gray-300">WhatsApp</div>
+            <a href="https://wa.me/919965825010" target="_blank" rel="noopener"
+               class="block text-lg font-semibold text-green-300">
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+        <p class="text-sm text-gray-400">
+          We usually respond within a few minutes between 8 AM and 9 PM.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer-custom">
+  <div class="footer-overlay">
+    <div class="footer-inner">
+
+      <div class="footer-col">
+        <img src="logo.png" alt="Speed Roller Skating Academy Logo" class="footer-logo">
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">COMPANY</h3>
+
+        <div class="footer-item">
+          <span class="footer-icon"><i class="fa-solid fa-envelope"></i></span>
+          <a href="mailto:speedrollerskatingacademyvkl@gmail.com">
+            speedrollerskatingacademyvkl@gmail.com
+          </a>
+        </div>
+
+        <div class="footer-item">
+          <span class="footer-icon"><i class="fa-solid fa-phone"></i></span>
+          <a href="tel:9965825010">9965825010</a>
+        </div>
+
+        <div class="footer-item">
+          <span class="footer-icon"><i class="fa-brands fa-whatsapp"></i></span>
+          <a href="https://wa.me/919965825010" target="_blank" rel="noopener">
+            9965825010 (WhatsApp)
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col footer-links-wrap">
+        <div class="footer-links">
+          <h3 class="footer-heading">USEFUL LINKS</h3>
+          <a href="#home">Our Story</a>
+          <a href="#register">Our Programs</a>
+          <a href="#location">Locations</a>
+          <a href="#contact">Contact Us</a>
+        </div>
+
+        <div class="footer-ig">
+          <a href="https://www.instagram.com/srsavt?igsh=ZGNlZnZsem9qNTNu"
+             target="_blank" rel="noopener"
+             class="footer-ig-card">
+            <div class="footer-ig-header">
+              <div class="footer-ig-avatar">
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+              <div>
+                <div class="footer-ig-name">@srsavt</div>
+                <div class="footer-ig-sub">Follow on Instagram</div>
+              </div>
+              <button type="button" class="footer-ig-btn">Follow</button>
+            </div>
+            <div class="footer-ig-preview">
+              <span>Training moments & race highlights</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>COPYRIGHT © 2025. All Rights Reserved Speed Roller Skating Academy</span>
+      <span class="footer-divider">|</span>
+      <span>Design & Development by Veeramani</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+VANTA.NET({
+  el: "#vanta-bg",
+  color: 0x22d3ee,
+  backgroundColor: 0x000000,
+  points: 12,
+  spacing: 25,
+  maxDistance: 0.12
+});
+const REGISTRATION_OPEN = true;   // change to false to close the registration
+if (!REGISTRATION_OPEN) {
+  const registerSection = document.getElementById("register");
+
+  registerSection.innerHTML = `
+    <div class="form-card text-center">
+      <div style="font-size:60px; margin-bottom:15px;">🏁</div>
+      <h2 style="font-size:34px; font-weight:900; color:#ef4444; margin-bottom:15px;">
+        REGISTRATION CLOSED
+      </h2>
+      <p style="font-size:18px; color:#374151; margin-bottom:20px;">
+        Registrations for the <b>State Level Speed Skating Championship 2026</b>
+        are now officially closed.
+      </p>
+      <p style="font-size:16px; color:#6b7280;">
+        For queries, please contact us via WhatsApp.
+      </p>
+      <div style="margin-top:25px;">
+        <a href="https://wa.me/919965825010" target="_blank">
+          <button style="
+            padding:14px 28px;
+            background:linear-gradient(135deg,#22c55e,#16a34a);
+            color:white;
+            border:none;
+            border-radius:999px;
+            font-weight:700;
+            font-size:16px;
+            cursor:pointer;
+          ">
+            💬 Contact on WhatsApp
+          </button>
+        </a>
+      </div>
+    </div>
+  `;
+}
+/* ADMIN SHORTCUT */
+let tapCount = 0;
+let tapTimer;
+
+document.querySelector('.font-extrabold.tracking-widest.text-cyan-400.text-xl')
+.addEventListener('click', () => {
+  tapCount++;
+  if (tapCount === 1) {
+    tapTimer = setTimeout(() => tapCount = 0, 1000);
+  } else if (tapCount === 3) {
+    clearTimeout(tapTimer);
+    window.open('admin.html', '_blank');
+    tapCount = 0;
+  }
+});
+const EVENT_DATE = new Date("2025-12-31");
+
+document.getElementById('dob').addEventListener("change", function () {
+  const dob = new Date(this.value);
+
+  if (dob > EVENT_DATE) {
+    alert("❌ Date of Birth cannot be in the future");
+    this.value = "";
+    return;
+  }
+
+  // AGE calculation (for display only)
+  let age = EVENT_DATE.getFullYear() - dob.getFullYear();
+  const m = EVENT_DATE.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && EVENT_DATE.getDate() < dob.getDate())) age--;
+
+  // CATEGORY calculation (OFFICIAL – based on birth year)
+  const year = dob.getFullYear();
+  let cat = "Above 16";
+
+  if (year === 2021 || year === 2022) cat = "U4";
+  else if (year === 2019 || year === 2020) cat = "U6";
+  else if (year === 2017 || year === 2018) cat = "U8";
+  else if (year === 2015 || year === 2016) cat = "U10";
+  else if (year === 2013 || year === 2014) cat = "U12";
+  else if (year === 2011 || year === 2012) cat = "U14";
+  else if (year === 2009 || year === 2010) cat = "U16";
+
+  // Update UI + hidden fields
+  document.getElementById('ageDisplay').value = age;
+  document.getElementById('categoryPill').value = cat;
+  document.getElementById('calculatedAge').value = age;
+  document.getElementById('calculatedCategory').value = cat;
+});
+
+/* SUCCESS PAGE BUTTONS */
+const successSection = document.getElementById("successSection");
+const registerSection = document.getElementById("register");
+
+document.getElementById("btnRegisterAnother").addEventListener("click", () => {
+  registerSection.style.display = "";
+  successSection.style.display = "none";
+  document.getElementById('regForm').reset();
+  document.getElementById('ageDisplay').value = "";
+  document.getElementById('categoryPill').value = "";
+  document.getElementById('calculatedAge').value = "";
+  document.getElementById('calculatedCategory').value = "";
+  registerSection.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+document.getElementById("btnWhatsAppQuery").addEventListener("click", () => {
+  window.open("https://wa.me/919965825010?text=Hi!%20I%20have%20a%20query%20about%20my%20speed%20skating%20registration", "_blank");
+});
+
+/* FORM SUBMIT – OPTIMIZED (1 WRITE ONLY) */
+document.getElementById('regForm').addEventListener("submit", (e) => {
+  e.preventDefault();
+
+  const currentData = {
+    name: document.getElementById('name').value.trim(),
+    gender: document.getElementById('gender').value,
+    wheelType: document.getElementById('wheelType').value,
+    dob: document.getElementById('dob').value,
+    age: document.getElementById('calculatedAge').value,
+    category: document.getElementById('calculatedCategory').value,
+    academy: document.getElementById('academy').value.trim(),
+    coach: document.getElementById('coach').value.trim(),
+    contact: document.getElementById('contact').value.trim()
+  };
+
+  for (const [key, value] of Object.entries(currentData)) {
+    if (!value || value === "0") {
+      alert(`❌ Please fill ${key.toUpperCase()} correctly`);
+      return;
+    }
+  }
+
+  // Demo success (no backend)
+  registerSection.style.display = "none";
+  successSection.style.display = "block";
+  successSection.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+</script>
+
+</body>
+</html>
